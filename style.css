@@ -1,90 +1,143 @@
-*{
+* {
     box-sizing: border-box;
 }
-    body{
-    background-color:azure;
+
+body {
+    background-color: azure;
     font-family: 'Poppins', sans-serif;
     margin: 0;
     color: #333333;
+    line-height: 1.6;
+    overflow-x: clip;
 }
-header{
-        background: linear-gradient(135deg, #0a2564, #7ba8ef);
-        color: white;
-        text-align: center;
-        padding: 20px  20px;
-    }
-#brand-title{
+
+header {
+    background: linear-gradient(135deg, #0a2564, #7ba8ef);
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+#brand-title {
     font-size: 32px;
     letter-spacing: 10px;
-    margin: 0;
+    margin: 0 0 12px;
     color: rgb(250, 250, 250);
     text-align: center;
 }
-.btn-submit{
-    margin-top: 0;
-    background-color:rgb(16, 3, 1);
-    color: rgb(255, 251, 251);
-    border: none;
-    padding: 10px 20px; /* Gives the button breathing room */
-    cursor: pointer; /* Turns your mouse into a clickable finger! */
-    border-radius: 5px;
-    margin-left: 10px;
-    font-weight: 600;
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
 }
-    .btn-submit:hover {
-        background-color: #F7727D;
-    }
-.section-title{
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: color 0.2s ease;
+}
+
+.navbar a:hover {
+    color: yellow;
+}
+
+.section-title {
     color: darkcyan;
     border-bottom: 2px solid darkcyan;
+    padding-bottom: 6px;
 }
-p{
+
+p {
     line-height: 1.7;
     font-size: 15px;
+    margin-top: 0;
 }
-table{
+
+.btn-submit {
+    margin-top: 0;
+    margin-left: 10px;
+    background-color: rgb(16, 3, 1);
+    color: rgb(255, 251, 251);
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: 600;
+    font-family: inherit;
+    transition: background-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    background-color: #F7727D;
+}
+
+table {
     width: 50%;
+    max-width: 100%;
     border-collapse: collapse;
     border: 1px solid black;
     margin-top: 20px;
     margin-bottom: 25px;
 }
-th, td {
+
+th,
+td {
     padding: 12px 15px;
     text-align: left;
 }
+
 th {
     background-color: #0a2564;
     color: white;
     font-weight: 600;
 }
+
 tr:nth-child(even) {
-   background-color: #8e97a0;
+    background-color: #8e97a0;
 }
+
 tr:hover {
     background-color: #f1f5f9;
 }
+
 ul {
     list-style-type: square;
     padding-left: 20px;
 }
+
 li {
     list-style-type: none;
     margin-bottom: 10px;
     color: black;
 }
+
 form {
     background-color: antiquewhite;
     padding: 25px;
     border-radius: 8px;
     border: 1px solid black;
 }
+
+label {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 14px;
+    color: black;
+}
+
 input[type="text"],
 input[type="email"],
 input[type="password"],
 select,
 textarea {
     width: 25%;
+    min-width: 220px;
+    max-width: 100%;
     text-align: center;
     padding: 10px;
     margin-top: 6px;
@@ -93,33 +146,23 @@ textarea {
     border-radius: 5px;
     font-family: inherit;
     font-size: 14px;
+    transition: border-color 0.2s ease;
 }
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
 input[type="text"]:focus,
 input[type="email"]:focus,
+input[type="password"]:focus,
 textarea:focus,
 select:focus {
     border-color: green;
     outline: none;
 }
-label {
-    font-weight: 600;
-    font-size: 14px;
-    color: black;
-}
-.navbar {
-    dispLay: flex;
-    justify-content: center;
-    gap: 20px;
-}
-.navbar a {
-    color: white;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 16px;
-}
-.navbar a:hover {
-    color: yellow;
-}
+
 .plans-container {
     display: flex;
     flex-wrap: wrap;
@@ -127,17 +170,17 @@ label {
     margin-top: 20px;
     margin-bottom: 30px;
 }
+
 .plan-card {
-    min-width: 250px;
-    flex: 1; /* Both cards take an equal 50% width! */
+    flex: 1 1 250px;
+    min-width: 0;
     background-color: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 8px;
     padding: 10px;
-    text-align: center; /* Centers all text and buttons inside */
+    text-align: center;
 }
 
-/* Card Button */
 .plan-btn {
     display: inline-block;
     background-color: #0a2564;
@@ -147,35 +190,43 @@ label {
     border-radius: 5px;
     font-weight: 600;
     margin-top: 15px;
+    transition: background-color 0.2s ease;
 }
 
 .plan-btn:hover {
     background-color: #F7727D;
 }
-@media (max-width: 600px){
-        /* 1. Shrink the giant title so it fits on small phone screens */
+
+@media (max-width: 600px) {
     #brand-title {
         font-size: 22px;
         letter-spacing: 4px;
     }
 
-    /* 2. Stack the navbar links vertically with comfortable tap room */
     .navbar {
-        flex-direction: column; /* Magic switch: changes row into a column! */
+        flex-direction: column;
         gap: 12px;
     }
 
-    /* 3. Give mobile users a huge full-width submit button */
     .btn-submit {
         width: 100%;
+        margin-left: 0;
         padding: 14px;
     }
 
-    /* 4. Let the form inputs expand full-width on mobile */
     input[type="text"],
     input[type="email"],
+    input[type="password"],
     select,
     textarea {
         width: 100%;
+        min-width: 0;
+        text-align: left;
+    }
+
+    table {
+        width: 100%;
+        display: block;
+        overflow-x: auto;
     }
 }
