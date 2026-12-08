@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TechNova Academy</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <!-- Google fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+         <link rel="stylesheet" href="technova.css">
+    </head>
+    <body>
+    <header>
+        <h1 id="title">TECHNOVA ACADEMY</h1>
+        <nav class="navbar">
+            <a href="#">Courses</a>
+            <a href="#">About</a>
+            <a href="#">Enroll</a>
+            <button type="button" id="theme-btn">🌙 Dark Mode</button>
+        </nav>
+    </header>
+    <main>
+        <!-- Interactive Task Tracker Section -->
+        <section class="task-section">
+            <h2>Daily Study & Workout Tracker</h2>
+            
+            <input type="text" id="task-input" placeholder="Enter a new task...">
+            <button type="button" id="add-task-btn">Add Task</button>
+
+            <!-- The Empty List: JavaScript will add items inside here! -->
+            <ul id="task-list"></ul>
+        </section>
+        <hr>
+        <section>
+            <h2>Master In-Demand Skills. Build Your Future.</h2>
+            <p>At Technova School, we bridge the gap between classroom theory and real-world tech careers. Our industry-focused programs are designed to equip you with practical coding, design, and problem-solving skills that top companies actively look for. Jump into hands-on projects, learn from active professionals, and build a portfolio that turns your ambition into a career.</p>
+        </section>
+        <section>
+            <h2>Popular courses</h2>
+            <div class="plan-container">
+            <div class="plan-card">
+                <h3>Full-Stack Software Engineering</h3>
+                <p>Description: Master front-end and back-end web development by building responsive web applications using modern frameworks like React and Node.js.</p>
+                <a href="#" class="plan-btn">KES 45,000 / term</a>
+            </div>
+            <div class="plan-card">
+                <h3>UI/UX Design & Product Strategy</h3>
+                <p>Description: Learn user research, wireframing, and interactive prototyping using Figma to design sleek, accessible, and user-friendly digital products.</p>
+                <a href="#" class="plan-btn">KES 35,000 / term</a>
+            </div>
+            <div class="plan-card">
+                <h3>Data Science & AI Fundamentals</h3>
+                <p>Description: Gain hands-on skills in Python, data analysis, visualization, and basic machine learning models to solve real-world data problems.</p>
+                <a href="#" class="plan-btn">KES 40,000 / term</a>
+            </div>
+            </div>
+        </section><br><br>
+        <section class="calc-section">
+            <h2>Quick tuition calculator</h2>
+            <p>calculate your total multiple terms</p>
+            <input type="number" id="cost-per-term" placeholder="cost per term (e.g. 45000)">
+            <input type="number" id="number-of-terms" placeholder="Number of terms (e.g. 3)"><br><br>
+            <button type="button" id="calc-btn">calculate total</button>
+            <button type="button" id="clear-btn">Clear</button>
+            <h3 id="result-display">Total: KES 0</h3>
+        </section>
+        <section>
+            <table>
+                <tr>
+                    <th>PROGRAM</th>
+                    <th>DURATION</th>
+                    <th>FORMAT</th>
+                    <th>FOCUS AREA</th>
+                    <th>TUTION/TERM</th>
+                </tr>
+                <tr>
+                    <td><strong>Full-Stack Software Engineering</strong></td>
+                    <td>3 Terms</td>
+                    <td>In-Person / Hybrid</td>
+                    <td>Web Apps, APIs & Databases</td>
+                    <td>KES 45,000</td>
+                </tr>
+                <tr>
+                    <td><strong>UI/UX Design & Strategy</strong></td>
+                    <td>2 Terms</td>
+                    <td>Fully Online</td>
+                    <td>Research & Prototyping</td>
+                    <td>KES 35,000</td>
+                </tr>
+                <tr>
+                    <td><strong>Data Science & AI</strong></td>
+                    <td>3 Terms</td>
+                    <td>In-Person / Hybrid</td>
+                    <td>Python, Analytics & ML</td>
+                    <td>KES 40,000</td>
+                </tr>
+            </table>
+        </section>
+        <section>
+            <h2>Get in touch</h2>
+            <form id="signup-form">
+                <p id="error-msg" style="color: red; font-weight: bold;"></p>
+                <label>Name</label>
+                <input type="text" id="user-name" placeholder="input your name"><br><br>
+                <label>Email</label>
+                <input type="email" placeholder="name@gmail.com"><br><br>
+                <label>Password</label>
+                <input type="password" id="user-pass" placeholder="input your password"><br><br>
+                <label>Student Q&A</label>
+                <textarea rows="10" cols="20" placeholder="Type your question here... (e.g., How do I apply?)"></textarea><br><br>
+                <input type="submit" class="btn-submit" value="sign up"><br><br>
+            </form>
+        </section>
+        <footer>
+            <p id="footerText"><em>© 2026 Technova School. All rights reserved. No part of this website, course material, or content may be reproduced, distributed, or transmitted in any form without prior written permission.</em></p>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+    </body>
+</html>

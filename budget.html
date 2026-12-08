@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>QUICKBUDGET APP</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="budget.css">
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>QUICKBUDGET APP</h1>
+                <nav class="navbar">
+                    <a href="#">Product</a>
+                    <a href="#">Budget tracker</a>
+                    <a href="#">Savings Goals</a>
+                    <a href="#">Resources</a>
+                    <a href="#">How it Works</a>
+                    <button type="button" id="theme-btn">Dark theme</button> 
+                </nav>
+            </header>
+            <section>
+                <h2>Monthly income and Savings Percentage</h2>
+                <form>
+                    <label>Monthly income Input</label>
+                    <input type="number" id="monthly-inp" placeholder="Monthly income"><br><br>
+                    <label>Savings Percentage Input</label>
+                    <input type="number" id="percentage-inp" placeholder="Saving percentage"><br><br>
+                    <button type="button" id="calculate-btn">calculate</button>
+                    <button type="button" id="clear-btn">clear</button>
+                    <p id="result-display">Total: Kes 0</p>
+                    <h3>Health Message Headline</h3>
+                    <p id="health-msg"></p>
+                </form>
+            </section>
+            <section>
+                <label>Expense Name</label>
+                <textarea rows="4" cols="50" id="expense-name" placeholder="Groceries, Rent, Fuel"></textarea><br><br>
+                <label>Expense Amount</label>
+                <input type="number" id="expense-amount" placeholder="Expense Amount"><br><br>
+                <button type="button" id="add-expense-btn">Add Expense</button>
+                <h3>Recent Expenses</h3>
+                <ul id="recent-expense-list"></ul>
+            </section>
+            <section id="budget-categories-section">
+  <h2>Default Budget Categories</h2>
+  <ul id="category-list"></ul>
+</section>
+        </main>
+        <script src="budget.js"></script>
+    </body>
+</html>

@@ -1,0 +1,222 @@
+* { box-sizing: border-box; }
+
+:root {
+    --navy: #0f2537;
+    --slate: #475569;
+    --off-white: #f4f6f9;
+    --card-bg: #ffffff;
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--off-white);
+    color: var(--navy);
+    line-height: 1.5;
+}
+
+/* Header & Navbar */
+header {
+    background-color: var(--navy);
+    color: #ffffff;
+    padding: 1.25rem 1.5rem;
+}
+
+header h1 {
+    margin: 0 0 0.85rem;
+    text-align: center;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+}
+
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.navbar a {
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.navbar a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #6ee7b7;
+}
+
+#theme-btn {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    padding: 0.45rem 0.85rem;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+#theme-btn:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: #6ee7b7;
+}
+
+/* Centered Section Cards */
+section {
+    max-width: 720px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(15, 37, 55, 0.06);
+}
+
+h2, h3 {
+    margin-top: 0;
+    color: var(--navy);
+}
+
+label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--slate);
+}
+
+/* Form Controls */
+input[type="number"],
+input[type="text"],
+textarea {
+    width: 70%;
+    padding: 0.65rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--navy);
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--emerald);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18);
+}
+
+/* Action Buttons */
+button:not(#theme-btn) {
+    padding: 0.65rem 1.15rem;
+    margin-right: 0.5rem;
+    margin-top: 0.25rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--emerald);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+button:not(#theme-btn):hover {
+    background-color: var(--emerald-dark);
+    transform: translateY(-1px);
+}
+
+#clear-btn {
+    background-color: var(--slate);
+}
+
+#clear-btn:hover {
+    background-color: #334155;
+}
+
+/* Result & Health Text */
+#result-display {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--emerald-dark);
+    margin-top: 1rem;
+}
+
+#health-msg {
+    font-weight: 600;
+    color: var(--slate);
+    min-height: 1.2rem;
+}
+
+/* Dynamic Lists */
+#recent-expense-list,
+#category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0.75rem 0 0;
+}
+
+#recent-expense-list li,
+#category-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--navy);
+}
+/* Budget Category Hover Effect */
+#category-list li {
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#category-list li:hover {
+    background-color: #ecfdf5;
+    border-color: var(--emerald);
+    color: var(--emerald-dark);
+    font-weight: 600;
+    transform: translateX(4px);
+    box-shadow: 0 4px 10px rgba(5, 150, 105, 0.12);
+}
+/* Mobile Responsiveness */
+@media (max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 0.5rem;
+    }
+
+    section {
+        margin: 1rem;
+        padding: 1.15rem;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    textarea,
+    button {
+        width: 100%;
+        margin-right: 0;
+    }
+}
