@@ -7,7 +7,7 @@ async function fetchQuote(){
 try {
     const response= await fetch("https://dummyjson.com/quotes/random");
     const data= await response.json();
-    quoteText.style.color="black"
+    quoteText.style.color="black";
     quoteText.textContent=`"${data.quote}"`;
     quoteAuthor.textContent=`-${data.author}`;
 } catch(error){
